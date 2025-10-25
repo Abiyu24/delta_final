@@ -1,0 +1,124 @@
+<odoo>
+    <!-- Report Action -->
+    <record id="action_report_genexpert_defective" model="ir.actions.report">
+        <field name="name">GeneXpert Defective Report</field>
+        <field name="model">genexpert.defective</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Genexpert_Arrival_Notes.report_genexpert_defective</field>
+        <field name="report_file">Genexpert_Arrival_Notes.report_genexpert_defective</field>
+        <field name="binding_model_id" ref="model_genexpert_defective"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'GeneXpert_Defective_Report_%s' % (datetime.now().strftime('%Y-%m-%d'))</field>
+        <field name="multi">True</field>  <!-- This allows printing multiple records -->
+    </record>
+    <!-- Report Template -->
+    <template id="report_genexpert_defective">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <h2>GeneXpert Defective Report</h2>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Product id</th>
+                                <th>Model No</th>
+                                <th>Quantity"</th>
+                                <th>Name OF Health Facility</th>
+                                <th>Defective Module Sn</th>
+                                <th>New Module Sn</th>
+                                <th>Instrument Sn</th>
+                                <th>Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="o">
+
+                                <td>
+                                    <span t-esc="o.product_id."/>
+                                </td>
+                                 <td>
+                                    <span t-esc="o.model_no"/>
+                                </td>
+                                <td>
+                                    <span t-esc="o.quantity"/>
+                                </td>
+                                 <td>
+                                    <span t-esc="o.health_facility_id"/>
+                                </td>
+                                <td>
+                                    <span t-esc="o.defective_module_sn"/>
+                                </td>
+                                 <td>
+                                    <span t-esc="o.new_module_sn"/>
+                                </td>
+                                <td>
+                                    <span t-esc="o.instrument_sn"/>
+                                </td>
+                                <td>
+                                    <span t-esc="o.remark"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+    <!--record id="view__report_list" model="ir.ui.view">
+        <field name="name">product.movement.report.list</field>
+        <field name="model">product.movement.report</field>
+        <field name="arch" type="xml">
+
+            <list>
+                <field name="default_code"/>
+                <field name="product_id"/>
+                <field name="unit_price"/>
+
+                <field name="status_description"/>
+                <field name="movement_status"
+                       decoration-success="movement_status == 'fast'"
+                       decoration-warning="movement_status == 'moderate'"
+                       decoration-danger="movement_status == 'slow'"
+                       decoration-muted="movement_status == 'new'"/>
+                <
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_movement_report_search" model="ir.ui.view">
+        <field name="name">product.movement.report.search</field>
+        <field name="model">product.movement.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="default_code" string="Product ID"/>
+                <field name="product_id" string="Product Name"/>
+                <filter name="fast_moving" string="Fast-Moving" domain="[('movement_status','=','fast')]"/>
+                <filter name="moderate_moving" string="Moderate-Moving" domain="[('movement_status','=','moderate')]"/>
+                <filter name="slow_moving" string="Slow-Moving" domain="[('movement_status','=','slow')]"/>
+                <filter name="new_items" string="New Items" domain="[('movement_status','=','new')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_status" string="Movement Status" context="{'group_by':'movement_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_product_movement_report" model="ir.actions.act_window">
+        <field name="name">Product Movement Status Report</field>
+        <field name="res_model">product.movement.report</field>
+        <field name="view_mode">list,search</field>
+        <field name="view_id" ref="view_product_movement_report_list"/>
+        <field name="search_view_id" ref="view_product_movement_report_search"/>
+        <field name="context">{'search_default_group_by_status':1}</field>
+    </record-->
+
+    <!--menuitem id="menu_inventory_reporting" name="Inventory Reporting" parent="stock.menu_stock_root"/>
+    <menuitem id="menu_product_movement_report" name="Movement Status Report" parent="menu_inventory_reporting"/-->
+    <menuitem id="menu_product_movement_report_action" name="Movement Status" parent="stock.menu_warehouse_report"
+              action="action_product_movement_report"/>
+
+
+</odoo>
+

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="lot_template">
+		<t t-call="web.html_container">
+			<t t-call="web.external_layout">
+				<div class="page">
+					<div class="oe_structure"/>
+					<div class="text-center">
+                        <h1><strong><span><i>Delta Instruments Technology PLC</i></span></strong></h1>
+						<h2><strong><span><i>Expiry Alert Report</i></span></strong></h2>
+					</div>
+					<!--t t-set="data.document_no" t-value="doc and doc.document_no or wizard_data and wizard_data.document_no or 'N/A'"/>
+                    <t t-set="data.effective_date" t-value="doc and doc.effective_date or wizard_data and wizard_data.effective_date or ''"/>
+                    <t t-set="data.issue_no" t-value="doc and doc.issue_no or wizard_data and wizard_data.issue_no or '0'"/-->
+                    <table style="width: 100%;">
+                            <tr>
+                                 <td style="font-weight: bold; padding-left: 20px;">Document No:</td>
+                                <td>
+                                    <!--span t-field="doc.document_no"/-->
+									<span t-esc="wizard_data.get('document_no', 'N/A')"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td style="font-weight: bold; padding-left: 20px;">Effective Date:</td>
+                                <td>
+									<span t-esc="wizard_data.get('effective_date', 'N/A')"/>
+                                    <!--span t-field="doc.effective_date"/-->
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                                <td>
+									<span t-esc="wizard_data.get('issue_no', 'N/A')"/>
+                                    <!--span t-field="doc.issue_no"/-->
+                                </td>
+                            </tr>
+                        </table>
+
+					<table class="table table-bordered mt32">
+						<thead>
+							<tr>
+								<th name="th_lot/Serial" class="text-center">
+									<span><strong>Lot/Serial Number</strong></span>
+								</th>
+								<th name="th_product" class="text-center">
+									<span><strong>Product Name</strong></span>
+								</th>
+								<th name="th_product_expiry_date" class="text-center">
+									<span><strong>Expiry Date</strong></span>
+								</th>
+								<th name="th_expire_within" class="text-center">
+									<span><strong>Expire Within (Days)</strong></span>
+								</th>
+								<th name="th_qty" class="text-center">
+									<span><strong>Quantity</strong></span>
+								</th>
+							</tr>
+						</thead>
+						<t t-foreach="product_list" t-as="line">
+							<tr>
+								<td class="text-center">
+									<span t-esc="line['lot_serial_number']"/>
+								</td>
+								<td>
+									<span t-esc="line['product_name']"/>
+								</td>
+								<td class="text-center">
+									<span t-esc="line['product_expiry_date']"/>
+								</td>
+								<td class="text-center">
+									<span t-esc="line['product_expire_within']"/>
+								</td>
+								<td class="text-center">
+									<span t-esc="line['product_qty']"/>
+								</td>
+							</tr>
+						</t>
+					</table>
+				</div>
+			</t>
+		</t>
+	</template>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="template_tpl_step_1_receiving_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Verify supplier details match PO (name, delivery note, PO#)</field>
+        <field name="state">receiving_process</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="template_tpl_step_2_receiving_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Inspect packaging for damage</field>
+        <field name="state">receiving_process</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="template_tpl_step_3_receiving_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Cross-check items against:
+            • Commercial invoice
+            • Packing list
+        </field>
+        <field name="state">receiving_process</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="template_tpl_step_4_receiving_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Temperature-sensitive items:
+            • Immediate refrigerator storage
+            • Temp recording during transfer
+        </field>
+        <field name="state">receiving_process</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="template_tpl_step_5_documentation_and_storage" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Complete receiving voucher</field>
+        <field name="state">documentation_and_storage</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="template_tpl_step_6_documentation_and_storage" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Update stock card (qty, batch, expiry…)</field>
+        <field name="state">documentation_and_storage</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="template_tpl_step_7_documentation_and_storage" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Label items with:
+            • Supply’s Name
+            • Batch#
+            • Expiry
+            • Storage cond.
+        </field>
+        <field name="state">documentation_and_storage</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="template_tpl_step_8_documentation_and_storage" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Implement FIFO system</field>
+        <field name="state">documentation_and_storage</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="template_tpl_step_9_documentation_and_storage" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Quarantine expired items</field>
+        <field name="state">documentation_and_storage</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="template_tpl_step_10_dispatch_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Confirm customer certification validity</field>
+        <field name="state">dispatch_process</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="template_tpl_step_11_dispatch_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Prepare cash/credit invoice</field>
+        <field name="state">dispatch_process</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="template_tpl_step_12_dispatch_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Verify transport conditions</field>
+        <field name="state">dispatch_process</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="template_tpl_step_13_dispatch_process" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Update stock records post-dispatch</field>
+        <field name="state">dispatch_process</field>
+        <field name="sequence">13</field>
+    </record>
+    <record id="template_tpl_step_14_inventory_control" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Monthly stock reconciliation</field>
+        <field name="state">inventory_control</field>
+        <field name="sequence">14</field>
+    </record>
+    <record id="template_tpl_step_15_inventory_control" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Quarterly full inventory audit</field>
+        <field name="state">inventory_control</field>
+        <field name="sequence">15</field>
+    </record>
+    <record id="template_tpl_step_16_inventory_control" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Annual inventory</field>
+        <field name="state">inventory_control</field>
+        <field name="sequence">16</field>
+    </record>
+    <record id="template_tpl_step_17_facility_equipment" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Refrigerator and Room temp logs (2 to 8°C/18-25°C)</field>
+        <field name="state">facility_equipment</field>
+        <field name="sequence">17</field>
+    </record>
+    <record id="template_tpl_step_18_facility_equipment" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Thermometer calibration cert</field>
+        <field name="state">facility_equipment</field>
+        <field name="sequence">18</field>
+    </record>
+    <record id="template_tpl_step_19_facility_equipment" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Fire extinguisher:
+            • Accessibility
+            • Pressure gauge
+            • Service tag
+        </field>
+        <field name="state">facility_equipment</field>
+        <field name="sequence">19</field>
+    </record>
+    <record id="template_tpl_step_20_facility_equipment" model="wearehouse.self.inspaction.checklist.template.line">
+        <field name="name">Cleaning records (floors, shelves, fridge)</field>
+        <field name="state">facility_equipment</field>
+        <field name="sequence">20</field>
+    </record>
+</odoo>

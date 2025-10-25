@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_genexpert_defective_module_list" model="ir.ui.view">
+        <field name="name">genexpert.defective.list</field>
+        <field name="model">genexpert.defective</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="DEF_reference"/>
+                <field name="health_facility_id"/>
+                <field name="defective_module_sn"/>
+                <field name="instrument_sn"/>
+                <field name="returned_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_genexpert_defective_module_form" model="ir.ui.view">
+        <field name="name">genexpert.defective.form</field>
+        <field name="model">genexpert.defective</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_replace" string="Mark as Replaced"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_close" string="Close"
+                            type="object" class="btn-success"
+                            invisible="state != 'replaced'"/>
+                    <button name="action_draft" string="Reset to Draft"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'submitted,replaced'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,replaced,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="DEF_reference" readonly="1"/>
+                            <field name="case_number"/>
+                        </group>
+                        <group>
+                            <field name="returned_date"/>
+                            <field name="replacement_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="genexpert_defective_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="model_no"/>
+                                    <field name="quantity"/>
+                                    <field name="health_facility_id"/>
+                                    <field name="defective_module_sn"/>
+                                    <field name="new_module_sn"/>
+                                    <field name="instrument_sn"/>
+                                    <field name="remark"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div>
+                    <chatter/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_genexpert_defective" model="ir.actions.act_window">
+        <field name="name">Defective Module Reports</field>
+        <field name="res_model">genexpert.defective</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_draft': 1}</field>
+    </record>
+
+    <!--menuitem id="menu_genexpert_defective"
+              name="Defective Modules"
+              parent="menu_genexpert_main"
+              sequence="10"/-->
+    <menuitem id="menu_genexpert_defective_module_list"
+              name="GeneXpert Defective"
+              parent="menu_genexpert_main"
+              action="action_genexpert_defective"
+              sequence="10"/>
+
+</odoo>

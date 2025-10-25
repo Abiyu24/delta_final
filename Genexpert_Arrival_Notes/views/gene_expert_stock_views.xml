@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock List View -->
+    <record id="view_genexpert_stock_list" model="ir.ui.view">
+        <field name="name">genexpert.stock.list</field>
+        <field name="model">genexpert.stock</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="product_id" string="Product"/>
+                <field name="product_code" string="Product Code"/>
+                <field name="product_category" string="Category"/>
+                <field name="model_no" string="Model No"/>
+                <field name="total_arrivals" string="Total Arrived"/>
+                <field name="total_deliveries" string="Total Delivered"/>
+                <field name="current_stock" string="Current Stock"/>
+                <field name="reserved_qty" string="Reserved"/>
+                <field name="available_qty" string="Available"/>
+                <field name="stock_status" string="Status" widget="badge"
+                       options="{'in_stock': 'success', 'low_stock': 'warning', 'out_of_stock': 'danger', 'over_stock': 'info'}"/>
+                 <button name="refresh_stock_data" type="object" string="Refresh" class="btn-secondary"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Stock Search View -->
+    <record id="view_genexpert_stock_search" model="ir.ui.view">
+        <field name="name">genexpert.stock.search</field>
+        <field name="model">genexpert.stock</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id" string="Product"/>
+                <field name="product_code" string="Product Code"/>
+                <field name="model_no" string="Model Number"/>
+                <field name="product_category" string="Category"/>
+
+                <!-- Stock Status Filters -->
+                <filter name="filter_in_stock" string="In Stock" domain="[('stock_status','=','in_stock')]"/>
+                <filter name="filter_low_stock" string="Low Stock" domain="[('stock_status','=','low_stock')]"/>
+                <filter name="filter_out_of_stock" string="Out of Stock" domain="[('stock_status','=','out_of_stock')]"/>
+                <filter name="filter_over_stock" string="Over Stock" domain="[('stock_status','=','over_stock')]"/>
+
+                <!-- Category Filters -->
+                <filter name="filter_cartridge" string="Cartridges" domain="[('product_category','=','cartridge')]"/>
+                <filter name="filter_machine" string="Machines" domain="[('product_category','=','machine')]"/>
+
+                <!-- Stock Level Filters -->
+                <!--filter name="filter_positive_stock" string="Has Stock" domain="[('current_stock','>',0)]"/>
+                <filter name="filter_zero_stock" string="No Stock" domain="[('current_stock','=',0)]"/-->
+
+                <!-- Group By Options -->
+                <group expand="0" string="Group By">
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'product_category'}"/>
+                    <filter name="group_by_status" string="Stock Status" context="{'group_by': 'stock_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Stock Action -->
+    <record id="action_genexpert_stock" model="ir.actions.act_window">
+        <field name="name">GeneXpert Stock Levels</field>
+        <field name="res_model">genexpert.stock</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_genexpert_stock_list"/>
+        <field name="search_view_id" ref="view_genexpert_stock_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Stock levels will appear here once you have products and arrivals.
+            </p>
+            <p>
+                This view shows real-time stock levels across all GeneXpert products.
+            </p>
+        </field>
+    </record>
+
+    <!-- Refresh Stock Action -->
+    <record id="action_refresh_genexpert_stock" model="ir.actions.server">
+        <field name="name">Refresh Stock View</field>
+        <field name="model_id" ref="model_genexpert_stock"/>
+        <field name="state">code</field>
+        <field name="code">
+            model.refresh_view()
+        </field>
+    </record>
+
+    <!-- Stock Menu Item -->
+    <menuitem id="menu_genexpert_stock"
+              name="Stock Levels"
+              parent="menu_genexpert_main"
+              sequence="40"
+              action="action_genexpert_stock"/>
+</odoo>

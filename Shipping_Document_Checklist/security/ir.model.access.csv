@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shipping_document_checklist,shipping_document.checklist,model_shipping_document_checklist,base.group_user,1,1,1,1
+access_shipping_document_checklist_line,shipping_document.checklist.line,model_shipping_document_checklist_line,base.group_user,1,1,1,1
+access_shipping_document_checklist_template_line,shipping.document.checklist.template.line,model_shipping_document_checklist_template_line,base.group_user,1,1,1,1

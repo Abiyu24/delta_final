@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wearehouse_self_inspection_checklist,wearehouse.self.inspection.checklist,model_wearehouse_self_inspection_checklist,base.group_user,1,1,1,1
+access_wearehouse_self_inspection_checklist_line,wearehouse.self.inspection.checklist.line,model_wearehouse_self_inspection_checklist_line,base.group_user,1,1,1,1
+access_wearehouse_self_inspaction_checklist_template_line,wearehouse.self.inspaction.checklist.template.line,model_wearehouse_self_inspaction_checklist_template_line,base.group_user,1,1,1,1

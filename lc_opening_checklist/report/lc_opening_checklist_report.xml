@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_lc_opening_checklist_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header: Company Logo/Info (adapt to your company) -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2>Delta Instruments Technology PLC</h2>
+                        </div>
+
+                        <!-- Top Fields -->
+                        <table style="width: 100%; border: none;">
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Document No:</td>
+                                <td>
+                                    <span t-field="o.document_no"/>
+                                </td>
+                                <td style="font-weight: bold; padding-left: 20px;">Reference:
+                                    <span t-field="o.LCC_reference"/>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Effective Date:</td>
+                                <td>
+                                    <span t-field="o.effective_date"/>
+                                </td>
+
+                                <td style="font-weight: bold; padding-left: 20px;">Supplier name:
+                                    <span t-field="o.supplier_id"/>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                                <td>
+                                    <span t-field="o.issue_no"/>
+                                </td>
+                                <!--td>Date:
+                                    <span t-field="o.date"/>
+                                </td-->
+                                <td style="font-weight: bold;padding-left: 20px;">PO:
+                                    <span t-field="o.po_ids"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Checklist Table -->
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Description</th>
+                                    <th>Competency</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.checklist_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.sn"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.description"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="line.competency">
+                                                <i class="fa fa-check text-success"/>
+                                            </t>
+                                            <t t-elif="not line.competency">
+                                                <i class="fa fa-times text-danger"/>
+                                            </t>
+                                            <!--span t-if="line.competency">✓</span>
+                                            <span t-else="">✗</span-->
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Footer Sign-offs -->
+                        <div style="margin-top: 30px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 50%;">Checked by:
+                                        <span t-field="o.checked_by.name"/>
+                                    </td>
+                                    <!--td style="width: 50%; text-align: right;">Approved by:
+                                        <span t-field="o.approved_by.name"/>
+                                    </td-->
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="action_report_lc_opening_checklist" model="ir.actions.report">
+        <field name="name">LC Opening Checklist Report</field>
+        <field name="model">lc.opening.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lc_opening_checklist.report_lc_opening_checklist_template</field>
+        <!--field name="report_file">proforma_checklist_report.report_proforma_checklist</field-->
+        <field name="print_report_name">'LC Checklist - %s' % (object.LCC_reference)</field>
+        <field name="binding_model_id" ref="model_lc_opening_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!--record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">import.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">import_checklist.report_import_checklist_document</field>
+        <field name="print_report_name">'Import Checklist - %s' % (object.IC_reference)</field>
+        <field name="binding_model_id" ref="model_import_checklist"/>
+        <field name="binding_type">report</field>
+    </record-->
+</odoo>

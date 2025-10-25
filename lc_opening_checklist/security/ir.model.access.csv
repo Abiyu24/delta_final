@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lc_checklist_user,lc.opening.checklist.user,model_lc_opening_checklist,base.group_user,1,1,1,1
+access_lc_checklist_line_user,lc.opening.checklist.line.user,model_lc_opening_checklist_line,base.group_user,1,1,1,1
+access_lc_opening_checklist_template_lines,lc.opening.checklist.template.lines,model_lc_opening_checklist_template_lines,base.group_user,1,1,1,1

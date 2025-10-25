@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+
+    <record id="template_stp1_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Company Name and Bank Name</field>
+        <field name="state">submitted</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="template_stp2_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Terms of Payment</field>
+        <field name="state">submitted</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="template_stp3_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Shipping Documents Required</field>
+        <field name="state">submitted</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="template_stp4_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Proforma Invoice No. and Date</field>
+        <field name="state">submitted</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="template_stp5_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Mode of Shipment</field>
+        <field name="state">submitted</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="template_stp6_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Port of Shipment</field>
+        <field name="state">submitted</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="template_stp7_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Port of Discharge</field>
+        <field name="state">submitted</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="template_stp8_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Amount of Foreign Currency</field>
+        <field name="state">submitted</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="template_stp9_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Terms of Delivery</field>
+        <field name="state">submitted</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="template_stp10_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Shipment and LC Validity Dates</field>
+        <field name="state">submitted</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="template_stp11_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Supplier Bank Address</field>
+        <field name="state">submitted</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="template_stp12_submitted" model="lc.opening.checklist.template.lines">
+        <field name="name">Goods Origin</field>
+        <field name="state">submitted</field>
+        <field name="sequence">12</field>
+    </record>
+
+</odoo>

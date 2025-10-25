@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_proforma_checklist_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header: Company Logo/Info (adapt to your company) -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2>Delta Instruments Technology PLC</h2>
+                            <!--p>Document No: DIT/PL/OF/58 | Effective Date: 01/11/2022 | Issue No: 01</p-->
+                            <h3>Proforma Invoice Reviewing Checklist</h3>
+                            <!--p>Page | 1</p-->
+                        </div>
+
+                        <!-- Top Fields -->
+                        <table style="width: 100%;">
+                            <tr>
+                                 <td style="font-weight: bold; padding-left: 20px;">Document No:</td>
+                                <td>
+                                    <span t-field="o.document_no"/>
+                                </td>
+                                <td style="padding-left: 20px;">  Supplier name:
+                                    <span t-field="o.supplier_id"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td style="font-weight: bold; padding-left: 20px;">Effective Date:</td>
+                                <td>
+                                    <span t-field="o.effective_date"/>
+                                </td>
+
+                                <td style="padding-left: 20px;"> FCY amount
+                                    <span t-field="o.fcy_amount"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                                <td>
+                                    <span t-field="o.issue_no"/>
+                                </td>
+                                <td style="padding-left: 20px;"> Proforma invoice no.:
+                                    <span t-field="o.proforma_invoice_id"/>
+                                </td>
+                                <!--td style="padding-left: 20px;">  Date:
+                                    <span t-field="o.invoice_date"/>
+                                </td-->
+                                <!--td>PO:
+                                    <span t-field="o.po_ids"/>
+                                </td-->
+                            </tr>
+                            <tr>
+                                 <td style="font-weight: bold; padding-left: 20px;">Reference:
+                                    <span t-field="o.PFC_reference"/>
+                                </td>
+                                <!--td style="padding-left: 20px;"> FCY amount
+                                    <span t-field="o.fcy_amount"/>
+                                </td-->
+                            </tr>
+                        </table>
+
+                        <!-- Checklist Table -->
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Description</th>
+                                    <th>Competency</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.checklist_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.sn"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.description"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="line.competency">
+                                                <i class="fa fa-check text-success"/>
+                                            </t>
+                                            <t t-elif="not line.competency">
+                                                <i class="fa fa-times text-danger"/>
+                                            </t>
+                                            <!--span t-if="line.competency">✓</span>
+                                            <span t-else="">✗</span-->
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Footer Sign-offs -->
+                        <div style="margin-top: 30px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 50%; padding-left: 20px;">Checked by:
+                                        <span t-field="o.submitted_by.name"/>
+                                    </td>
+                                    <td style="width: 50%;padding-left: 20px; text-align: right;">Approved by:
+                                        <span t-field="o.approved_by.name"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="action_report_proforma_checklist" model="ir.actions.report">
+        <field name="name">Proforma Checklist Report</field>
+        <field name="model">proforma.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">proforma_checklist.report_proforma_checklist_template</field>
+        <!--field name="report_file">proforma_checklist_report.report_proforma_checklist</field-->
+        <field name="print_report_name">'Proforma Checklist - %s' % (object.PFC_reference)</field>
+        <field name="binding_model_id" ref="model_proforma_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!--record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">import.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">import_checklist.report_import_checklist_document</field>
+        <field name="print_report_name">'Import Checklist - %s' % (object.IC_reference)</field>
+        <field name="binding_model_id" ref="model_import_checklist"/>
+        <field name="binding_type">report</field>
+    </record-->
+</odoo>

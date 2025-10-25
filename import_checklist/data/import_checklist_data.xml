@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="0">
+
+    <!-- Root Checklist Record -->
+    <record id="template_tpl_step_1_preparation" model="import.checklist.template.line">
+        <field name="name">1. Purchase Order receiving and checking</field>
+        <field name="state">preparation</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="template_tpl_step_2_preparation" model="import.checklist.template.line">
+        <field name="name">2. Proforma Request and Follow-up</field>
+        <field name="state">preparation</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="template_tpl_step_3_preparation" model="import.checklist.template.line">
+        <field name="name">3. Receiving and Checking of Proforma Invoice</field>
+        <field name="state">preparation</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="template_tpl_step_4_preparation" model="import.checklist.template.line">
+        <field name="name">4. Proforma Approval</field>
+        <field name="state">preparation</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="template_tpl_step_5_preparation" model="import.checklist.template.line">
+        <field name="name">5. Purchase Order Preparation and get approval by Technical manager</field>
+        <field name="state">preparation</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="template_tpl_step_6_preparation" model="import.checklist.template.line">
+        <field name="name">6. Submitting of P.O. to EFDA, Follow-up and Collecting Approved P.O (ESW generated PO
+            approval)
+        </field>
+        <field name="state">preparation</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="template_tpl_step_7_preparation" model="import.checklist.template.line">
+        <field name="name">7. Send Approved PO to supplier and apply at bank for approval</field>
+        <field name="state">preparation</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="template_tpl_step_8_preparation" model="import.checklist.template.line">
+        <field name="name">8. Getting Insurance Cover and Receiving of Insurance Policy</field>
+        <field name="state">preparation</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="template_tpl_step_9_preparation" model="import.checklist.template.line">
+        <field name="name">9. Checking and Recording of Insurance Policy</field>
+        <field name="state">preparation</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="template_tpl_step_10_preparation" model="import.checklist.template.line">
+        <field name="name">10 .Typing of L/C application /Undertaking Letter/ and bank Permit and Arranging of Documents
+            for Bank
+        </field>
+        <field name="state">preparation</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="template_tpl_step_11_preparation" model="import.checklist.template.line">
+        <field name="name">11. Checking of Bank Documents</field>
+        <field name="state">payment</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="template_tpl_step_12_preparation" model="import.checklist.template.line">
+        <field name="name">12. Submitting of Documents to Bank and Collecting of Bank Payment Copy and Advices</field>
+        <field name="state">payment</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="template_tpl_step_13_preparation" model="import.checklist.template.line">
+        <field name="name">13. Checking of Bank Payment Copy and Bank Advice</field>
+        <field name="state">payment</field>
+        <field name="sequence">13</field>
+    </record>
+    <record id="template_tpl_step_14_preparation" model="import.checklist.template.line">
+        <field name="name">14. Scan/Fax of Bank Payment Copy and Notifying of the supplier</field>
+        <field name="state">payment</field>
+        <field name="sequence">14</field>
+    </record>
+    <record id="template_tpl_step_15_preparation" model="import.checklist.template.line">
+        <field name="name">15. Transfer Bank Advice to Finance (for LC, CAD and TT only)</field>
+        <field name="state">payment</field>
+        <field name="sequence">15</field>
+    </record>
+    <record id="template_tpl_step_16_preparation" model="import.checklist.template.line">
+        <field name="name">16. Receiving and Checking of Amendment Request</field>
+        <field name="state">amendment</field>
+        <field name="sequence">16</field>
+    </record>
+
+
+    <record id="template_tpl_step_17_preparation" model="import.checklist.template.line">
+        <field name="name">17. Typing and Submitting of Amendment Request to Bank and Collecting of Amendment text from
+            Bank
+        </field>
+        <field name="state">amendment</field>
+        <field name="sequence">17</field>
+    </record>
+
+    <record id="template_tpl_step_18_preparation" model="import.checklist.template.line">
+        <field name="name">18. Scan/Fax of Amendment Text And Notifying of L/C Amendment</field>
+        <field name="state">amendment</field>
+        <field name="sequence">18</field>
+    </record>
+    <record id="template_tpl_step_19_preparation" model="import.checklist.template.line">
+        <field name="name">19. Follow up the shipment status and checking the arrival of goods and original documents
+            and remind Finance about cash requirement
+        </field>
+        <field name="state">amendment</field>
+        <field name="sequence">19</field>
+    </record>
+
+
+    <record id="template_tpl_step_20_preparation" model="import.checklist.template.line">
+        <field name="name">20. Collecting of Original Shipping documents and Advices</field>
+        <field name="state">shipment</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="template_tpl_step_21_preparation" model="import.checklist.template.line">
+        <field name="name">21. Checking of Original Shipping Documents and Advices</field>
+        <field name="state">shipment</field>
+        <field name="sequence">21</field>
+    </record>
+    <record id="template_tpl_step_22_preparation" model="import.checklist.template.line">
+        <field name="name">22. Transferring of Bank Advice to Finance and Sending of copy documents to warehouse
+            manager
+        </field>
+        <field name="state">shipment</field>
+        <field name="sequence">22</field>
+    </record>
+    <record id="template_tpl_step_23_preparation" model="import.checklist.template.line">
+        <field name="name">23. To Request Freight Payment, make documents ready, effect freight payment, collect Master
+            Airway Bill, and submit to clearing agents (AIR- FCA) Receive freight Invoice and request bank to effect
+            freight payment, effect freight payment and container deposit, endorse Bill of lading, make documents ready
+            and submit to clearing agents (SEA – FOB)
+        </field>
+        <field name="state">clearance</field>
+        <field name="sequence">23</field>
+    </record>
+    <record id="template_tpl_step_24_preparation" model="import.checklist.template.line">
+        <field name="name">24. Make documents ready, collect master Airway Bill, and submit to clearing agents (AIR –
+            CPT) Request Container deposits, effect payments, endorse Bill of lading, make documents ready and submit to
+            clearing agents (SEA – C and F)
+        </field>
+        <field name="state">clearance</field>
+        <field name="sequence">24</field>
+    </record>
+
+    <record id="template_tpl_step_25_preparation" model="import.checklist.template.line">
+        <field name="name">25. Receiving draft assessment, Checking and Requesting CPO Payment of Customs Duty and Tax
+        </field>
+        <field name="state">clearance</field>
+        <field name="sequence">25</field>
+    </record>
+    <record id="template_tpl_step_26_preparation" model="import.checklist.template.line">
+        <field name="name">26. Arrange of CPO Payment and Submit to clearing agents</field>
+        <field name="state">clearance</field>
+        <field name="sequence">26</field>
+    </record>
+    <record id="template_tpl_step_27_preparation" model="import.checklist.template.line">
+        <field name="name">27. Fulfill VDDinformation requested by customs</field>
+        <field name="state">clearance</field>
+        <field name="sequence">27</field>
+    </record>
+
+    <record id="template_tpl_step_28_preparation" model="import.checklist.template.line">
+        <field name="name">28. Follow up of Clearance Status (AIR)</field>
+        <field name="state">clearance</field>
+        <field name="sequence">28</field>
+    </record>
+
+    <record id="template_tpl_step_29_preparation" model="import.checklist.template.line">
+        <field name="name">29. Follow up of Clearance Status (SEA)</field>
+        <field name="state">clearance</field>
+        <field name="sequence">29</field>
+    </record>
+    <record id="template_tpl_step_30_preparation" model="import.checklist.template.line">
+        <field name="name">30. Arrange of Delivery of Goods and Receive GRN from warehouse (AIR) for both shipment
+        </field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">30</field>
+    </record>
+
+
+    <record id="template_tpl_step_31_preparation" model="import.checklist.template.line">
+        <field name="name">31. Request for Claims and Arranging Replacement</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">31</field>
+    </record>
+    <record id="template_tpl_step_32_preparation" model="import.checklist.template.line">
+        <field name="name">32. Fill supplier Evaluation data base</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">32</field>
+    </record>
+    <record id="template_tpl_step_33_preparation" model="import.checklist.template.line">
+        <field name="name">33. Checking and Recording of Transit Cost</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">33</field>
+    </record>
+    <record id="template_tpl_step_34_preparation" model="import.checklist.template.line">
+        <field name="name">34. National Bank Of Ethiopia Clearance (delinquent NBE declaration clearance)</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">34</field>
+    </record>
+    <record id="template_tpl_step_35_preparation" model="import.checklist.template.line">
+        <field name="name">35. Maintaining Records of Purchase History of Each Purchase</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">35</field>
+    </record>
+    <record id="template_tpl_step_36_preparation" model="import.checklist.template.line">
+        <field name="name">36. Check GRN and Transfer of Purchase Files to Finance Dept</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">36</field>
+    </record>
+    <record id="template_tpl_step_37_preparation" model="import.checklist.template.line">
+        <field name="name">37. Checking, Recording and requesting of Transport Payment from Djibouti-A.A (for unimodal
+            transport)
+        </field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">37</field>
+    </record>
+    <record id="template_tpl_step_38_preparation" model="import.checklist.template.line">
+        <field name="name">38. Checking, Recording and requesting of Transport Payment from A.A.-Djibouti</field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">38</field>
+    </record>
+    <record id="template_tpl_step_39_preparation" model="import.checklist.template.line">
+        <field name="name">39. Submitting of Interchange Receipt to ESL, Receiving of Credit Note and Transferring of
+            Credit Note to Finance
+        </field>
+        <field name="state">post_delivery</field>
+        <field name="sequence">39</field>
+    </record>
+
+</odoo>
+
+

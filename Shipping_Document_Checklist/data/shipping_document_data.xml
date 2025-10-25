@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="template_tpl_step_1_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Chamberized commercial Invoice</field>
+        <field name="state">submitted</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="template_tpl_step_2_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Certificate of origin</field>
+        <field name="state">submitted</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="template_tpl_step_3_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Packing List</field>
+        <field name="state">submitted</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="template_tpl_step_4_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Endorsed Airway bill/bill of loading</field>
+        <field name="state">submitted</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="template_tpl_step_5_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Certificate of analysis</field>
+        <field name="state">submitted</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="template_tpl_step_6_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Freight Invoice for C and F purchases</field>
+        <field name="state">submitted</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="template_tpl_step_7_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">List of Item</field>
+        <field name="state">submitted</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="template_tpl_step_8_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Quantity of items</field>
+        <field name="state">submitted</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="template_tpl_step_9_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Unit price and total price</field>
+        <field name="state">submitted</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="template_tpl_step_10_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Freight and C  and F values</field>
+        <field name="state">submitted</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="template_tpl_step_11_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Full Supplier name and consignee name with Address</field>
+        <field name="state">submitted</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="template_tpl_step_12_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">CIQ Certificate</field>
+        <field name="state">submitted</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Unit of measurement</field>
+        <field name="state">submitted</field>
+        <field name="sequence">13</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Country of origin</field>
+        <field name="state">submitted</field>
+        <field name="sequence">14</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">HS Code</field>
+        <field name="state">submitted</field>
+        <field name="sequence">15</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">TIN number</field>
+        <field name="state">submitted</field>
+        <field name="sequence">16</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Post of loading and  destination</field>
+        <field name="state">submitted</field>
+        <field name="sequence">17</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Documentary credit no. and  date</field>
+        <field name="state">submitted</field>
+        <field name="sequence">18</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Import permit no. and  date</field>
+        <field name="state">submitted</field>
+        <field name="sequence">19</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="shipping.document.checklist.template.line">
+        <field name="name">Full bank address (Applicant bank)</field>
+        <field name="state">submitted</field>
+        <field name="sequence">20</field>
+    </record>
+</odoo>

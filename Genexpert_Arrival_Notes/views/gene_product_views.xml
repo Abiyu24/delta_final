@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product List View -->
+    <record id="view_genexpert_product_list" model="ir.ui.view">
+        <field name="name">genexpert.product.list</field>
+        <field name="model">genexpert.product</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" string="Product Description"/>
+                <field name="product_code" string="Product Code"/>
+                <field name="product_category" string="Category"/>
+                <field name="model_no" string="Model No"/>
+                <field name="on_hand_qty" string="On Hand"/>
+                <field name="available_qty" string="Available"/>
+                <field name="stock_status" string="Status" widget="badge"
+                       options="{'in_stock': 'success', 'low_stock': 'warning', 'out_of_stock': 'danger', 'over_stock': 'info'}"/>
+                <!--field name="standard_price" string="Unit Price"/-->
+                <field name="active" string="Active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Product Form View -->
+    <record id="view_genexpert_product_form" model="ir.ui.view">
+        <field name="name">genexpert.product.form</field>
+        <field name="model">genexpert.product</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="stock_status" widget="statusbar"
+                           statusbar_visible="in_stock,low_stock,out_of_stock,over_stock"
+                           options="{'in_stock': 'success', 'low_stock': 'warning', 'out_of_stock': 'danger', 'over_stock': 'info'}"/>
+                    <button name="action_view_arrivals" type="object" string="View Arrivals" class="btn-primary"/>
+                    <button name="action_view_deliveries" type="object" string="View Deliveries" class="btn-secondary"/>
+                    <button name="action_check_stock_alerts" type="object" string="Stock Alerts" class="btn-warning"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Basic Information">
+                            <field name="name" placeholder="Enter product description..."/>
+                            <field name="product_code" placeholder="e.g., GX-CART-MTB01"/>
+                            <field name="product_category" required="1"/>
+                            <field name="model_no" placeholder="e.g., Xpert MTB/RIF Ultra"/>
+                            <field name="uom_id" required="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Media">
+                            <field name="image_1920" widget="image" class="oe_avatar"
+                                   options="{'preview_image': 'image_1024', 'zoom': 'can_image_1024_be_zoomed'}"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="standard_price"/>
+                        </group>
+                    </group>
+
+                    <group string="Stock Information">
+                        <group string="Current Stock">
+                            <field name="on_hand_qty" readonly="1" string="On Hand Quantity"/>
+                            <field name="reserved_qty" readonly="1" string="Reserved Quantity"/>
+                            <field name="available_qty" readonly="1" string="Available Quantity"/>
+                        </group>
+                        <group string="Stock Levels">
+                            <field name="min_stock_level" string="Min Stock Level"
+                                   help="Alert when stock falls below this level"/>
+                            <field name="max_stock_level" string="Max Stock Level" help="Target maximum stock level"/>
+                        </group>
+                    </group>
+
+                    <group string="Product Specifications">
+                        <group string="Storage and Expiry">
+                            <field name="storage_temp" string="Storage Temperature"/>
+                            <field name="has_expiry"/>
+                            <field name="shelf_life_days" string="Shelf Life (Days)"
+                                   invisible="has_expiry == 'False'"/>
+                        </group>
+
+                    </group>
+
+                    <group string="Additional Information">
+                        <field name="notes" nolabel="1" placeholder="Enter any additional notes or specifications..."/>
+                    </group>
+                </sheet>
+
+                <!-- Stock Movement History -->
+                <div>
+                    <chatter/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Product Search View -->
+    <record id="view_genexpert_product_search" model="ir.ui.view">
+        <field name="name">genexpert.product.search</field>
+        <field name="model">genexpert.product</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Product Description" filter_domain="[('name','ilike',self)]"/>
+                <field name="product_code" string="Product Code"/>
+                <field name="model_no" string="Model Number"/>
+                <field name="product_category" string="Category"/>
+
+                <!-- Filter by Stock Status -->
+                <filter name="filter_in_stock" string="In Stock" domain="[('stock_status','=','in_stock')]"/>
+                <filter name="filter_low_stock" string="Low Stock" domain="[('stock_status','=','low_stock')]"/>
+                <filter name="filter_out_of_stock" string="Out of Stock"
+                        domain="[('stock_status','=','out_of_stock')]"/>
+                <filter name="filter_over_stock" string="Over Stock" domain="[('stock_status','=','over_stock')]"/>
+
+                <!-- Filter by Product Category -->
+                <filter name="filter_cartridge" string="Cartridges" domain="[('product_category','=','cartridge')]"/>
+                <filter name="filter_machine" string="Machines" domain="[('product_category','=','machine')]"/>
+                <filter name="filter_consumable" string="Consumables" domain="[('product_category','=','consumable')]"/>
+
+                <!-- Group By Options -->
+                <group expand="0" string="Group By">
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'product_category'}"/>
+                    <filter name="group_by_status" string="Stock Status" context="{'group_by': 'stock_status'}"/>
+                    <filter name="group_by_storage" string="Storage Temperature"
+                            context="{'group_by': 'storage_temp'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for Products -->
+    <record id="action_genexpert_products" model="ir.actions.act_window">
+        <field name="name">GeneXpert Products</field>
+        <field name="res_model">genexpert.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_genexpert_product_list"/>
+        <field name="search_view_id" ref="view_genexpert_product_search"/>
+        <field name="context">{'search_default_active': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first GeneXpert product!
+            </p>
+            <p>
+                Track all GeneXpert cartridges, machines, and consumables without accounting integration.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_genexpert_products"
+              name="Products"
+              parent="menu_genexpert_main"
+              sequence="1"
+              action="action_genexpert_products"/>
+</odoo>

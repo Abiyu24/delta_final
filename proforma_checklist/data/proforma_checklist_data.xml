@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="template_tpl_step_1_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have Proforma invoice number and date</field>
+        <field name="state">submitted</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="template_tpl_step_2_submitted" model="proforma.checklist.template.line">
+        <field name="name">Correct multiplication of unit price x quantity (horizontal multiplication)</field>
+        <field name="state">submitted</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="template_tpl_step_3_submitted" model="proforma.checklist.template.line">
+        <field name="name">Correct vertical summation</field>
+        <field name="state">submitted</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="template_tpl_step_4_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have unit measurement</field>
+        <field name="state">submitted</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="template_tpl_step_5_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have country of origin</field>
+        <field name="state">submitted</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="template_tpl_step_6_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have delivery term</field>
+        <field name="state">submitted</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="template_tpl_step_7_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have payment term</field>
+        <field name="state">submitted</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="template_tpl_step_8_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have validity date</field>
+        <field name="state">submitted</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="template_tpl_step_9_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have delivery time and Shall have eight digit HS code</field>
+        <field name="state">submitted</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="template_tpl_step_10_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have full bank address with swift code</field>
+        <field name="state">submitted</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="template_tpl_step_11_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have full supplier address</field>
+        <field name="state">submitted</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="template_tpl_step_12_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have our company full address</field>
+        <field name="state">submitted</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="template_tpl_step_13_submitted" model="proforma.checklist.template.line">
+        <field name="name">Shall have port of lading and destination</field>
+        <field name="state">submitted</field>
+        <field name="sequence">13</field>
+    </record>
+</odoo>

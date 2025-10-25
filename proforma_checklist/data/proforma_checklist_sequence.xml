@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_proforma_checklist" model="ir.sequence">
+        <field name="name">Proforma Checklist</field>
+        <field name="code">Proforma.checklist.seq</field>
+        <field name="prefix">PFC/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

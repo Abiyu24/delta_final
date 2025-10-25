@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_wearehouse_self_inspection_checklist_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header: Company Logo/Info (adapt to your company) -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2>Delta Instruments Technology PLC</h2>
+                            <h3>Wearehouse Self Inspaction Checklist</h3>
+                        </div>
+
+                        <!-- Top Fields -->
+                        <table style="width: 100%; border: none;">
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Document No:</td>
+                                <td>
+                                    <span t-field="o.document_no"/>
+                                </td>
+                                <td style="font-weight: bold; padding-left: 20px;">Reference:
+                                    <span t-field="o.WIC_reference"/>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Effective Date:</td>
+                                <td>
+                                    <span t-field="o.effective_date"/>
+                                </td>
+                                <td style="padding-left: 20px;">Inspector Name:
+                                    <span t-field="o.Inspector_Name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                                <td>
+                                    <span t-field="o.issue_no"/>
+                                </td>
+
+                                <td style="padding-left: 20px;">Inspaction date:
+                                    <span t-field="o.inspaction_date"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Checklist Table -->
+                        <!--table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Description</th>
+                                    <th>state</th>
+                                    <th t-if="o.state == 'receiving_process'">Method</th>
+                                    <th t-if="o.state == 'documentation_and_storage'">Frequency</th>
+                                    <th t-if="o.state == 'dispatch_process'">Verification</th>
+                                    <th  t-if="o.state == 'inventory_control'">Friquenc</th>
+                                    <th t-if="o.state == 'facility_equipment'">Standard</th>
+                                    <th>Competency</th>
+                                    <th>Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.checklist_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.sn"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.description"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.state"/>
+                                        </td>
+                                         <td t-if="o.state == 'receiving_process'">
+                                            <t t-esc="line.Method or ''"/>
+                                        </td>
+                                        <td t-if="o.state == 'documentation_and_storage' ">
+                                            <t t-esc="line.Frequency or ''"/>
+                                        </td>
+                                        <td t-if="o.state == 'dispatch_process' ">
+                                            <t t-esc="line.Verification or ''"/>
+                                        </td>
+                                        <td t-if="o.state == 'inventory_control'">
+                                            <t t-esc="line.Friquency or ''"/>
+                                        </td>
+                                        <td t-if="o.state == 'facility_equipment'">
+                                            <t t-esc="line.Standard or ''"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="line.competency">
+                                                <i class="fa fa-check text-success"/>
+                                            </t>
+                                            <t t-elif="not line.competency">
+                                                <i class="fa fa-times text-danger"/>
+                                            </t>
+
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.remark or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table-->
+                        <!-- Section 1: Receiving Process -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #007bff;">
+                                Section 1: Receiving Process
+                            </h4>
+                            <table class="table table-bordered" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>S/N</th>
+                                        <th>Description</th>
+                                        <th>Method</th>
+                                        <th>Competency</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--t t-foreach="o.receiving_process_line_ids" t-as="line"-->
+                                    <t t-foreach="o.checklist_line_ids.filtered(lambda l: l.state == 'receiving_process')"
+                                       t-as="line">
+                                        <!--t t-foreach="o.state == 'receiving_process'">
+                                            <t t-foreach="o.checklist_line_ids" t-as="line"-->
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.sn"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.description"/>
+                                            </td>
+                                            <td>
+                                                <!--t t-esc="line.Method"/-->
+                                                <span t-field="line.Method" t-options="{'widget': 'selection'}"/>
+                                            </td>
+
+                                            <td>
+                                                <t t-if="line.competency">
+                                                    <i class="fa fa-check text-success"/>
+                                                </t>
+                                                <t t-elif="not line.competency">
+                                                    <i class="fa fa-times text-danger"/>
+                                                </t>
+                                            </td>
+
+                                            <td>
+                                                <t t-esc="line.remark or ''"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Section 2: Documentation & Storage -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #28a745;">
+                                Section 2: Documentation and Storage
+                            </h4>
+                            <table class="table table-bordered" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>S/N</th>
+                                        <th>Description</th>
+                                        <th>Frequency</th>
+                                        <th>Competency</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--t t-foreach="o.documentation_storage_line_ids" t-as="line"-->
+                                    <t t-foreach="o.checklist_line_ids.filtered(lambda l: l.state == 'documentation_and_storage')"
+                                       t-as="line">
+                                        <!--t t-foreach="o.state == 'documentation_storage' ">
+                                            <t t-foreach="o.checklist_line_ids" t-as="line"-->
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.sn"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.description"/>
+                                            </td>
+                                            <td>
+                                                <!--t t-esc="line.Frequency"/-->
+                                                <span t-field="line.Frequency" t-options="{'widget': 'selection'}"/>
+
+                                            </td>
+                                            <td>
+                                                <t t-if="line.competency">
+                                                    <i class="fa fa-check text-success"/>
+                                                </t>
+                                                <t t-elif="not line.competency">
+                                                    <i class="fa fa-times text-danger"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.remark or ''"/>
+                                            </td>
+                                        </tr>
+
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Section 3: Dispatch Process -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #ffc107;">
+                                Section 3: Dispatch Process
+                            </h4>
+                            <table class="table table-bordered" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>S/N</th>
+                                        <th>Description</th>
+                                        <th>Verification</th>
+                                        <th>Competency</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--t t-foreach="o.dispatch_process_line_ids" t-as="line"-->
+                                    <t t-foreach="o.checklist_line_ids.filtered(lambda l: l.state == 'dispatch_process')"
+                                       t-as="line">
+                                        <!--t t-foreach="o.state == 'dispatch_process'">
+                                            <t t-foreach="o.checklist_line_ids" t-as="line"-->
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.sn"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.description"/>
+                                            </td>
+                                            <td>
+                                                <!--t t-esc="line.Verification"/-->
+                                                <span t-field="line.Verification" t-options="{'widget': 'selection'}"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="line.competency">
+                                                    <i class="fa fa-check text-success"/>
+                                                </t>
+                                                <t t-elif="not line.competency">
+                                                    <i class="fa fa-times text-danger"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.remark or ''"/>
+                                            </td>
+                                        </tr>
+
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Section 4: Inventory Control -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #dc3545;">
+                                Section 4: Inventory Control
+                            </h4>
+                            <table class="table table-bordered" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>S/N</th>
+                                        <th>Description</th>
+                                        <th>Frequency</th>
+                                        <th>Competency</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--t t-foreach="o.inventory_control_line_ids" t-as="line"-->
+                                    <t t-foreach="o.checklist_line_ids.filtered(lambda l: l.state == 'inventory_control')"
+                                       t-as="line">
+                                        <!--t t-foreach="o.state == 'inventory_control'">
+                                            <t t-foreach="o.checklist_line_ids" t-as="line"-->
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.sn"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.description"/>
+                                            </td>
+                                            <td>
+                                                <!--t t-esc="line.Friquency"/-->
+                                                <span t-field="line.Friquency" t-options="{'widget': 'selection'}"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="line.competency">
+                                                    <i class="fa fa-check text-success"/>
+                                                </t>
+                                                <t t-elif="not line.competency">
+                                                    <i class="fa fa-times text-danger"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.remark or ''"/>
+                                            </td>
+                                        </tr>
+
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Section 5: Facility & Equipment -->
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="background-color: #f8f9fa; padding: 8px; border-left: 4px solid #6f42c1;">
+                                Section 5: Facility and Equipment
+                            </h4>
+                            <table class="table table-bordered" style="width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>S/N</th>
+                                        <th>Description</th>
+                                        <th>Standard</th>
+                                        <th>Competency</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--t t-foreach="o.facility_equipment_line_ids" t-as="line"-->
+                                    <t t-foreach="o.checklist_line_ids.filtered(lambda l: l.state == 'facility_equipment')"
+                                       t-as="line">
+                                        <!--t t-foreach="o.state == 'facility_equipment'">
+                                            <t t-foreach="o.checklist_line_ids" t-as="line"-->
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.sn"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.description"/>
+                                            </td>
+                                            <td>
+                                                <!--t t-esc="line.Standard"/-->
+                                                <span t-field="line.Standard" t-options="{'widget': 'selection'}"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="line.competency">
+                                                    <i class="fa fa-check text-success"/>
+                                                </t>
+                                                <t t-elif="not line.competency">
+                                                    <i class="fa fa-times text-danger"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.remark or ''"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Footer Sign-offs -->
+                        <div style="margin-top: 30px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 50%; padding-left: 20px;">Checked by:
+                                        <span t-field="o.submitted_by.name"/>
+                                    </td>
+                                    <!--td style="width: 50%; text-align: right;">Approved by:
+                                        <span t-field="o.approved_by.name"/>
+                                    </td-->
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="action_report_wearehouse_self_inspection_checklist" model="ir.actions.report">
+        <field name="name">Wearehouse Self Inspection Checklist Report</field>
+        <field name="model">wearehouse.self.inspection.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Warehouse_Self_Inspection_Checklist.report_wearehouse_self_inspection_checklist_template</field>
+        <!--field name="report_file">proforma_checklist_report.report_proforma_checklist</field-->
+        <field name="print_report_name">'Wearehouse Inspaction Checklist - %s' % (object.WIC_reference)</field>
+        <field name="binding_model_id" ref="model_wearehouse_self_inspection_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!--record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">import.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">import_checklist.report_import_checklist_document</field>
+        <field name="print_report_name">'Import Checklist - %s' % (object.IC_reference)</field>
+        <field name="binding_model_id" ref="model_import_checklist"/>
+        <field name="binding_type">report</field>
+    </record-->
+</odoo>

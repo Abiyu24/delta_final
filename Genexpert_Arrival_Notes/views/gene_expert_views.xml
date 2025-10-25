@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action for the model -->
+
+
+
+    <!-- Tree view -->
+    <record id="view_genexpert_arrival_list" model="ir.ui.view">
+        <field name="name">genexpert.arrival.list</field>
+        <field name="model">genexpert.arrival</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="GEA_reference"/>
+                <field name="supplier_id"/>
+                <field name="arrival_date_gc"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_genexpert_arrival_form" model="ir.ui.view">
+        <field name="name">genexpert.arrival.form</field>
+        <field name="model">genexpert.arrival</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_receipt" string="Confirm Receipt"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object" class="btn-secondary" invisible="state != 'received'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,received,canceled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="GEA_reference"/>
+                            <field name="supplier_id"/>
+                        </group>
+                        <group>
+                            <field name="arrival_date_gc"/>
+                            <field name="arrival_date_ec"/>
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="genexpert_arrival_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="model_no"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="total_price"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div>
+                    <chatter/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+     <record id="action_genexpert_arrival" model="ir.actions.act_window">
+        <field name="name">Genexpert Arrivals</field>
+        <field name="res_model">genexpert.arrival</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="menu_genexpert_main"
+              name="GeneXpert Management"
+              parent="stock.menu_stock_root"
+              sequence="91"/>
+
+
+    <menuitem id="menu_genexpert_arrival"
+              name="Genexpert Arrivals"
+              parent="menu_genexpert_main"
+              action="action_genexpert_arrival"
+              sequence="2"/>
+</odoo>

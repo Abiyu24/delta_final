@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lc_opening_checklist_form" model="ir.ui.view">
+        <field name="name">lc.opening.checklist.form</field>
+        <field name="model">lc.opening.checklist</field>
+        <field name="arch" type="xml">
+            <form string="LC Opening Document Checklist">
+                <header>
+                    <button name="action_submit" string="submit"
+                            type="object" invisible="state != 'draft'"
+                            group="lc_opening_checklist.group_lc_opening_checklist_initiator"/>
+                    <button name="action_submit" string="approved"
+                            type="object" invisible="state != 'submitted'"
+                            group="lc_opening_checklist.group_lc_opening_checklist_approver"/>
+                     <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            class="btn-secondary" invisible="state =='draft'"
+                            groups="lc_opening_checklist.group_lc_opening_checklist_approver"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="document_no"/>
+                            <field name="effective_date"/>
+                            <field name="issue_no"/>
+                        </group>
+                        <group>
+                            <field name="LCC_reference"/>
+                            <!--field name="checked_date"/-->
+                            <field name="supplier_id"/>
+                            <field name="date"/>
+                            <field name="po_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checklist Items" invisible="state not in ['submitted', 'approved']">
+                            <field name="checklist_line_ids">
+                                <list editable="bottom">
+                                    <field name="sn" readonly="1"/>
+                                    <field name="description" readonly="1"/>
+                                    <field name="competency" widget="boolean_toggle"/>
+                                    <field name="remark"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <group>
+                            <field name="checked_by"
+                                   options="{'no_create': True}"
+                                   invisible="state == 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="approved_by"
+                                   options="{'no_create': True}"
+                                   invisible="state == 'draft', 'submitted'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lc_opening_checklist_list" model="ir.ui.view">
+        <field name="name">lc.opening.checklist.list</field>
+        <field name="model">lc.opening.checklist</field>
+        <field name="arch" type="xml">
+            <list string="LC Checklists">
+                <field name="LCC_reference"/>
+                <field name="supplier_id"/>
+                <field name="state"/>
+                <field name="checked_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lc_opening_checklist" model="ir.actions.act_window">
+        <field name="name">LC Opening Checklists</field>
+        <field name="res_model">lc.opening.checklist</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="menu_lc_opening_checklist"
+              name="LC Opening Checklists"
+              parent="import_checklist.menu_checklist_root"
+              sequence="2"
+              action="action_lc_opening_checklist"/>
+</odoo>

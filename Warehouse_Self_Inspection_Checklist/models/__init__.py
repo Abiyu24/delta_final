@@ -1,0 +1,1 @@
+from . import Wearehouse_self_inspaction_checklist

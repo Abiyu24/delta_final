@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_genexpert_product_user,genexpert.product.user,model_genexpert_product,base.group_user,1,1,1,0
+
+access_genexpert_arrival_user,genexpert.arrival.user,model_genexpert_arrival,base.group_user,1,1,1,0
+access_genexpert_arrival_line_user,genexpert.arrival.line.user,model_genexpert_arrival_line,base.group_user,1,1,1,0
+access_genexpert_delivery_user,genexpert.delivery.user,model_genexpert_delivery,base.group_user,1,1,1,0
+access_genexpert_delivery_line_user,genexpert.delivery.line.user,model_genexpert_delivery_line,base.group_user,1,1,1,0
+access_genexpert_product_user,genexpert.product.user,model_genexpert_product,base.group_user,1,1,1,1
+access_genexpert_stock_user,genexpert.stock.user,model_genexpert_stock,base.group_user,1,1,1,1
+
+access_genexpert_defective_user,genexpert.defective.user,model_genexpert_defective,base.group_user,1,1,1,1
+access_genexpert_defective_line_user,genexpert.defective.line.user,model_genexpert_defective_line,base.group_user,1,1,1,1

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Document Content: Dynamic checklist report -->
+    <template id="report_import_checklist_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="docs[0]"/>
+            <main>
+                <div class="header" style="text-align: center; margin-bottom: 20px;">
+                    <img t-if="True" t-att-src="'/import_checklist/static/src/img/delta_logo.png'"
+                         style="width: 100px; height: auto;"/>
+                    <h1>Delta Instruments Technology PLC</h1>
+                </div>
+
+                <div class="page">
+                    <h2 style="text-align: center;">Import Process Checklist</h2>
+
+                    <!-- Checklist Information -->
+                    <table style="width: 100%; margin-bottom: 20px; border-collapse: collapse;">
+                        <tr>
+                            <td style="font-weight: bold; padding-left: 20px;">Document No:</td>
+                            <td>
+                                <span t-field="doc.document_no"/>
+                            </td>
+                            <td style="font-weight: bold;padding-left: 20px;">Checklist Reference:</td>
+                            <td>
+                                <span t-field="doc.IC_reference"/>
+                            </td>
+
+
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold; padding-left: 20px;">Effective Date:</td>
+                            <td>
+                                <span t-field="doc.effective_date"/>
+                            </td>
+
+                            <td style="font-weight: bold;padding-left: 20px;">PO:</td>
+                            <td>
+                                <span t-field="doc.po_ids"/>
+                            </td>
+
+
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                            <td>
+                                <span t-field="doc.issue_no"/>
+                            </td>
+
+                            <td style="font-weight: bold;padding-left: 20px;">Completion:</td>
+                            <td><span t-field="doc.completion_rate"/>%
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: bold;padding-left: 20px;">Start Date:</td>
+                            <td>
+                                <span t-field="doc.start_date"/>
+                            </td>
+
+
+                            <td style="font-weight: bold; padding-left: 20px;">Expected End Date:</td>
+                            <td>
+                                <span t-field="doc.end_date"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Dynamic Checklist Steps -->
+                    <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th>S/N</th>
+                                <th>Import Activities</th>
+                                <th>State</th>
+                                <th>Resp. Person</th>
+                                <th>Completed</th>
+                                <th>Date</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <!--tbody>
+                            <t t-foreach="all_lines.get(doc.id, {})" t-as="state_group">
+
+                                <tr t-foreach="state_labels" t-as="label">
+                                    <t t-if="label[0] == state_group[0]">
+                                        <td colspan="6" style="font-weight: bold; background-color: #f0f0f0;">
+                                            <t t-esc="label[1]"/>
+                                        </td>
+                                    </t>
+                                </tr>
+
+
+                                <tr t-foreach="state_group[1]" t-as="line">
+                                    <td>
+                                        <t t-esc="line.sequence"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-if="line.resp_person_id">
+                                            <t t-esc="line.resp_person_id.name"/>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <t t-if="line.date_completed">
+                                            <t t-esc="line.date_completed"/>
+                                        </t>
+                                    </td>
+
+                                    <t t-if="line.is_completed">
+                                        <i class="fa fa-check text-success"/>
+                                    </t>
+                                    <t t-elif="not line.is_completed">
+                                        <i class="fa fa-times text-danger"/>
+                                    </t>
+                                    <td>
+                                        <t t-esc="line.remarks or ''"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody-->
+                        <tbody>
+                            <tr t-foreach="doc.checklist_line_ids.sorted('sequence')" t-as="line">
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <t t-esc="line.sequence"/>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <t t-esc="line.name"/>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <t t-esc="line.state"/>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <t t-if="line.resp_person_id">
+                                        <t t-esc="line.resp_person_id.name"/>
+                                    </t>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+                                    <t t-if="line.is_completed">
+                                        <i class="fa fa-check text-success"/>
+                                    </t>
+                                    <t t-elif="not line.is_completed">
+                                        <i class="fa fa-times text-danger"/>
+                                    </t>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <t t-if="line.date_completed">
+                                        <t t-esc="line.date_completed"/>
+                                    </t>
+                                </td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">
+                                    <t t-esc="line.remarks or ''"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </t>
+
+    </template>
+
+    <record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">import.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">import_checklist.report_import_checklist_document</field>
+        <field name="print_report_name">'Import Checklist - %s' % (object.IC_reference)</field>
+        <field name="binding_model_id" ref="model_import_checklist"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Arrival Note Sequence -->
+        <record id="seq_genexpert_arrival" model="ir.sequence">
+            <field name="name">GeneXpert Arrival Note</field>
+            <field name="code">genexpert.arrival.seq</field>
+            <field name="prefix">ARR/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Delivery Note Sequence -->
+        <record id="seq_genexpert_delivery" model="ir.sequence">
+            <field name="name">GeneXpert Delivery Note</field>
+            <field name="code">genexpert.delivery.seq</field>
+            <field name="prefix">DEL/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_genexpert_defective" model="ir.sequence">
+            <field name="name">GeneXpert Defective</field>
+            <field name="code">genexpert.defective.seq</field>
+            <field name="prefix">DEF/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

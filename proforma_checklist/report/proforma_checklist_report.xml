@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_proforma_checklist" model="ir.actions.report">
+        <field name="name">Proforma Checklist Report</field>
+        <field name="model">proforma.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">proforma_checklist_report.report_proforma_checklist_template</field>
+        <field name="report_file">proforma_checklist_report.report_proforma_checklist</field>
+    </record>
+    <report
+        id="action_report_proforma_checklist"
+        model="proforma.checklist"
+        string="Print Proforma Checklist"
+        report_type="qweb-pdf"
+        name="proforma_checklist.report_proforma_checklist_template"
+        file="proforma_checklist.report_proforma_checklist_template"
+    />
+</odoo>

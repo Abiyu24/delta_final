@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_gene_expert_arrival_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header: Company Logo/Info (adapt to your company) -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h2>Delta Instruments Technology PLC</h2>
+                            <h3>GeneXpert Arrival Note</h3>
+
+                        </div>
+                        <!-- Top Fields -->
+                        <table style="width: 100%; border: none;">
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Reference:
+                                    <span t-field="o.GEA_reference"/>
+                                </td>
+                                <td style="font-weight: bold; padding-left: 20px;">Arrival Date(G.C):</td>
+                                <td>
+                                    <span t-field="o.arrival_date_gc"/>
+                                </td>
+
+
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold; padding-left: 20px;">Supplier name:
+                                    <span t-field="o.supplier_id"/>
+                                </td>
+
+                                 <td style="font-weight: bold; padding-left: 20px;">Arrival Date(E.C):</td>
+                                <td>
+                                    <span t-field="o.arrival_date_ec"/>
+                                </td>
+
+                            </tr>
+                            <!--tr>
+                                <td style="font-weight: bold;padding-left: 20px;">Issue No:</td>
+                                <td>
+                                    <span t-field="o.issue_no"/>
+                                </td>
+
+                                <td style="font-weight: bold;padding-left: 20px;">PO:
+                                    <span t-field="o.po_ids"/>
+                                </td>
+                            </tr-->
+                        </table>
+
+                        <!-- Checklist Table -->
+                        <table class="table table-bordered" style="width: 100%; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Description</th>
+                                    <th>Model No</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.genexpert_arrival_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="line.product_id"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.description"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.model_no"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.quantity"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.unit_price"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.total_price"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Footer Sign-offs -->
+                        <!--div style="margin-top: 30px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 50%;">Checked by:
+                                        <span t-field="o.checked_by.name"/>
+                                    </td-->
+                                    <!--td style="width: 50%; text-align: right;">Approved by:
+                                        <span t-field="o.approved_by.name"/>
+                                    </td-->
+                                <!--/tr>
+                            </table>
+                        </div-->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="action_report_gene_expert_arrival" model="ir.actions.report">
+        <field name="name">GneXpert Arrival Report</field>
+        <field name="model">genexpert.arrival</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Genexpert_Arrival_Notes.report_gene_expert_arrival_template</field>
+        <!--field name="report_file">proforma_checklist_report.report_proforma_checklist</field-->
+        <field name="print_report_name">'GneXpert Arrival - %s' % (object.GEA_reference)</field>
+        <field name="binding_model_id" ref="model_genexpert_arrival"/>
+        <field name="binding_type">report</field>
+    </record>
+    <!--record id="action_report_import_checklist" model="ir.actions.report">
+        <field name="name">Import Process Checklist</field>
+        <field name="model">import.checklist</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">import_checklist.report_import_checklist_document</field>
+        <field name="print_report_name">'Import Checklist - %s' % (object.IC_reference)</field>
+        <field name="binding_model_id" ref="model_import_checklist"/>
+        <field name="binding_type">report</field>
+    </record-->
+</odoo>

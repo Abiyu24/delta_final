@@ -1,0 +1,87 @@
+<odoo>
+    <!-- Tree View for List of Checklists -->
+    <record id="view_import_checklist_list" model="ir.ui.view">
+        <field name="name">import.checklist.list</field>
+        <field name="model">import.checklist</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="IC_reference"/>
+                <field name="state" widget="badge"/>
+                <field name="responsible_id"/>
+                <field name="completion_rate" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View with Checklist -->
+    <record id="view_import_checklist_form" model="ir.ui.view">
+        <field name="name">import.checklist.form</field>
+        <field name="model">import.checklist</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <!--button name="action_submit" string="Submit to Payment" type="object"
+                            groups="import_checklist.group_import_checklist_initiator"
+                            invisible="state != 'draft"/-->
+                    <button name="action_submit" string="Submit to Payment" type="object"
+                            groups="import_checklist.group_import_checklist_Purchase"
+                            invisible="state != 'preparation'"/>
+                    <button name="action_submit" string="Submit to Amendment" type="object"
+                            groups="import_checklist.group_import_checklist_payment"
+                            invisible="state != 'payment'"/>
+                    <button name="action_submit" string="Submit to Shipment" type="object"
+                            groups="import_checklist.group_import_checklist_amendment"
+                            invisible="state != 'amendment'"/>
+                    <button name="action_submit" string="Submit to Clearance" type="object"
+                            groups="import_checklist.group_import_checklist_shipment"
+                            invisible="state != 'shipment'"/>
+                    <button name="action_submit" string="Submit to Post Delivery" type="object"
+                            groups="import_checklist.group_import_checklist_clearance"
+                            invisible="state != 'clearance'"/>
+                    <button name="action_submit" string="Submit to Completed" type="object"
+                            groups="import_checklist.group_import_post_delivery"
+                            invisible="state != 'post_delivery'"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="IC_reference"/>
+                        </group>
+                        <group>
+                            <field name="po_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checklist Steps">
+                            <field name="checklist_line_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="state" invisible="state != 'done'"/><!-- Pre-filled steps -->
+                                    <field name="is_completed" widget="boolean_toggle"/>
+                                    <field name="date_completed"/>
+                                    <field name="resp_person_id"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="completion_rate" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Action and Menu -->
+    <record id="action_import_checklist" model="ir.actions.act_window">
+        <field name="name">Import Checklists</field>
+        <field name="res_model">import.checklist</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_import_checklist"
+              name="Import Process"
+              parent="purchase.menu_purchase_root"
+              action="action_import_checklist"/>
+</odoo>

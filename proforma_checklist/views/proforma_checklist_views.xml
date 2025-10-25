@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_proforma_checklist_list" model="ir.ui.view">
+        <field name="name">proforma.checklist.list</field>
+        <field name="model">proforma.checklist</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="PFC_reference"/>
+                <field name="supplier_id"/>
+                <!--field name="supplier_name_address"/-->
+                <field name="proforma_invoice_id"/>
+                <!--field name="invoice_date"/-->
+                <field name="po_ids"/>
+                <field name="fcy_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_proforma_checklist_form" model="ir.ui.view">
+        <field name="name">proforma.checklist.form</field>
+        <field name="model">proforma.checklist</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit"
+                            type="object" invisible="state != 'draft'"
+                            group="group_proforma_checklist_initiator"/>
+                    <button name="action_submit" string="Approve"
+                            type="object" invisible="state != 'submitted'"
+                            group="group_proforma_checklist_approver"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            class="btn-secondary" invisible="state =='draft'"
+                            groups="proforma_checklist.group_proforma_checklist_approver"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="document_no"/>
+                            <field name="effective_date"/>
+                            <field name="issue_no"/>
+                            <field name="supplier_id"/>
+                            <!--field name="supplier_name_address"/-->
+
+                        </group>
+                        <group>
+                            <field name="PFC_reference"/>
+                            <field name="proforma_invoice_id"/>
+                            <field name="fcy_amount"/>
+                            <field name="invoice_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checklist Items" invisible="state != 'submitted' ,'approved'">
+                            <field name="checklist_line_ids">
+                                <list editable="bottom">
+                                    <field name="sn" readonly="1"/>
+                                    <!--field name="name"/-->
+                                    <field name="description" readonly="1"/>
+                                    <field name="competency" widget="boolean_toggle"/>
+                                    <field name="remark"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <group>
+                            <field name="submitted_by"
+                                   options="{'no_create': True}"
+                                   invisible="state == 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="approved_by"
+                                   options="{'no_create': True}"
+                                   invisible="state == 'draft', 'submitted'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div>
+                    <chatter/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_proforma_checklist" model="ir.actions.act_window">
+        <field name="name">Proforma Checklists</field>
+        <field name="res_model">proforma.checklist</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <!--menuitem id="menu_proforma_checklist_root"
+              name="Proforma Checklist"
+              parent="purchase.menu_purchase_root"
+              sequence="10"/-->
+    <menuitem id="menu_proforma_checklist"
+              name="Proforma Checklists"
+              parent="import_checklist.menu_checklist_root"
+              action="action_proforma_checklist"
+              sequence="3"/>
+</odoo>

@@ -1,0 +1,17 @@
+<odoo>
+    <!--record id="seq_import_checklist" model="ir.sequence">
+        <field name="name">Import Checklist</field>
+        <field name="code">import.checklist</field>
+        <field name="prefix">IC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+        <field name="implementation">standard</field>
+        <field name="active">True</field>
+    </record-->
+    <record id="seq_import_checklist" model="ir.sequence">
+        <field name="name">Import Checklist</field>
+        <field name="code">import.checklist.seq</field>
+        <field name="prefix">IC/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

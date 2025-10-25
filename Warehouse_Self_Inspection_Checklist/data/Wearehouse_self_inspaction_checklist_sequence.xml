@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_wearehouse_self_inspaction_checklist" model="ir.sequence">
+        <field name="name">Wearehouse Inspaction Checklist</field>
+        <field name="code">wearehouse.self.inspaction.checklist.seq</field>
+        <field name="prefix">WIC/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

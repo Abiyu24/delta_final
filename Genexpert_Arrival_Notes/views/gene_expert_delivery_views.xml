@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+   <record id="view_genexpert_delivery_list" model="ir.ui.view">
+        <field name="name">genexpert.delivery.list</field>
+        <field name="model">genexpert.delivery</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="GED_reference"/>
+                <!--field name="supplier_id"/-->
+                <field name="delivery_date_ec"/>
+                <field name="state"/>
+
+            </list>
+        </field>
+    </record>
+    <record id="view_genexpert_delivery_form" model="ir.ui.view">
+        <field name="name">genexpert.delivery.form</field>
+        <field name="model">genexpert.delivery</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_delivery"
+                            string="Confirm Delivery"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel"
+                            string="Cancel" type="object"
+                            class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object" class="btn-secondary" invisible="state != 'delivered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,delivered,canceled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="GED_reference"/>
+                            <field name="supplier_id"/>
+                        </group>
+                        <group>
+                            <field name="delivery_date_gc"/>
+                            <field name="delivery_date_ec" readonly="1"/>
+                        </group>
+                    </group>
+                    <!--group>
+                        <group>
+                            <field name="recipient"/>
+                            <field name="department"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="delivered_by"/>
+                            <field name="received_by"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" nolabel="1"/>
+                    </group-->
+                    <notebook>
+                        <page string="Lines">
+                            <field name="genexpert_delivery_line_ids">
+                                <list editable="bottom">
+                                    <field name="arrival_line_id" widget="many2one"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                     <field name="model_no"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="total_price"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div>
+                    <chatter/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_genexpert_deliveries" model="ir.actions.act_window">
+        <field name="name">GeneXpert Deliveries</field>
+        <field name="res_model">genexpert.delivery</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_genexpert_deliveries"
+              name="Delivery Notes"
+              parent="menu_genexpert_main" sequence="3"
+              action="action_genexpert_deliveries"/>
+</odoo>
